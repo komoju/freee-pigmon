@@ -22,6 +22,8 @@ module Freee
 
       def refresh_access_token(access_token, refresh_token, expires_at)
         token_info_hash = Freee::Pigmon.token_refresh(
+          client_id,
+          client_secret,
           access_token,
           refresh_token,
           expires_at
