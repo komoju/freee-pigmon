@@ -27,12 +27,14 @@ module Freee
       )
         return false if refresh_token.nil?
 
+        expires_at_timestamp = expires_at.is_a?(String) ? Time.parse(expires_at).to_i : expires_at.to_i
+
         client = oauth2_client(client_id, client_secret)
         oauth2_access_token = OAuth2::AccessToken.new(
           client,
           access_token,
           refresh_token: refresh_token,
-          expires_at: expires_at.to_i
+          expires_at: expires_at_timestamp
         )
         response = oauth2_access_token.refresh!
         token_info_hash(response)
